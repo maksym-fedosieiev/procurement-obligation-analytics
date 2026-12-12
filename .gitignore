@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+raw/
+private/
+replay/
+*.sqlite*
+*.zip
+docs/playbook/
+docs/templates/
+
+# Power BI local cache and private binary export
+.pbi/
+*.pbix
