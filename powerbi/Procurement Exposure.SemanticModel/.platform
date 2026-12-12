@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Procurement Exposure"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8f5d4c5e-b394-45da-869a-e4e370dbf4ae"
+  }
+}
