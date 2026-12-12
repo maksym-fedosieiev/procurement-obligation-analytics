@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Procurement Exposure"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "75f928be-3a8b-4506-9ad8-73a7b25c8dc3"
+  }
+}
