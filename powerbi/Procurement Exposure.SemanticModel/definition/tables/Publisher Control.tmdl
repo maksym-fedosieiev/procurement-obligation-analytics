@@ -1,0 +1,30 @@
+table 'Publisher Control'
+	isHidden
+	lineageTag: 29dbbe74-3461-54b9-acde-935290a8a369
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 110491a9-bbf6-5766-9551-a53b2f501c8b
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Publisher Net Cents'
+		dataType: int64
+		lineageTag: 1567838c-7ce4-516d-87ee-8b204d7f45d3
+		summarizeBy: none
+		sourceColumn: Publisher Net Cents
+
+	partition 'Publisher Control' = m
+		mode: import
+		source =
+				let
+				    Checks = List.Select(#"Release Snapshot"[reconciliation], each [grain] = "month" and [measure] = "net_cents"),
+				    Rows = List.Transform(Checks, each {Date.FromText([slice] & "-01", "en-US"), [publisher]}),
+				    Typed = Table.TransformColumnTypes(Table.FromRows(Rows, {"Date", "Publisher Net Cents"}),
+				        {{"Date", type date}, {"Publisher Net Cents", Int64.Type}})
+				in
+				    Typed
+

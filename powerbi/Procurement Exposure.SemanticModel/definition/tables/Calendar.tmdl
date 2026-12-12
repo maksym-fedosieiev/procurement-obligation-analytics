@@ -1,0 +1,56 @@
+table Calendar
+	lineageTag: 5448b7ae-63bf-50a7-8e61-84b6a72a2795
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isHidden
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: fde310c9-f9fd-5c6b-8066-16e025f865e8
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Action Month'
+		dataType: string
+		lineageTag: 5c5dc3f4-295d-53b0-b1c1-92b8f2cb49d9
+		summarizeBy: none
+		sourceColumn: Action Month
+
+	column 'Fiscal Year'
+		dataType: int64
+		lineageTag: ec55928f-4236-5046-be9b-16bfad11135b
+		summarizeBy: none
+		sourceColumn: Fiscal Year
+
+	column 'Fiscal Month'
+		dataType: int64
+		isHidden
+		lineageTag: 85c6b9d9-9bfa-5d46-8f95-06897158ca23
+		summarizeBy: none
+		sourceColumn: Fiscal Month
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Bounds = #"Release Snapshot"[scope],
+				    First = Date.FromText(Bounds[start], [Format = "yyyy-MM-dd", Culture = "en-US"]),
+				    Last = Date.FromText(Bounds[end], [Format = "yyyy-MM-dd", Culture = "en-US"]),
+				    Days = List.Dates(First, Duration.Days(Last - First) + 1, #duration(1, 0, 0, 0)),
+				    Rows = List.Transform(Days, (day) =>
+				        let
+				            Month = Date.Month(day),
+				            FiscalYear = Date.Year(day) + (if Month >= 10 then 1 else 0),
+				            FiscalMonth = Number.Mod(Month + 2, 12) + 1
+				        in
+				            {day, Date.ToText(day, "yyyy-MM", "en-US"), FiscalYear, FiscalMonth}),
+				    Calendar = Table.FromRows(Rows, {"Date", "Action Month", "Fiscal Year", "Fiscal Month"}),
+				    Typed = Table.TransformColumnTypes(Calendar, {
+				        {"Date", type date}, {"Action Month", type text}, {"Fiscal Year", Int64.Type}, {"Fiscal Month", Int64.Type}
+				    }, "en-US")
+				in
+				    Typed
+

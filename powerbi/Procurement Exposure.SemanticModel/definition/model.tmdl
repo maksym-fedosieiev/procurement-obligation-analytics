@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Release Snapshot", "Calendar", "Recipient", "Product Service", "Direction", "Obligation Fact", "Award Membership", "Award Shortlist", "Publisher Control", "KPI Measures"]
+
+annotation ProcurementAggregateSha256 = 5213a2bcdeba92ded1eb9e9cae7a7d6b58537eef72f029a77159a0b18a9edf00
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Calendar
+ref table Recipient
+ref table 'Product Service'
+ref table Direction
+ref table 'Obligation Fact'
+ref table 'Award Membership'
+ref table 'Award Shortlist'
+ref table 'Publisher Control'
+ref table 'KPI Measures'
+
+ref cultureInfo en-US
+

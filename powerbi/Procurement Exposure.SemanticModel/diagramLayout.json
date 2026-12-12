@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1428.8079358844245,
+            "y": 340.96434836937829
+          },
+          "nodeIndex": "KPI Measures",
+          "nodeLineageTag": "870044ab-809c-57d8-9203-f49f67daff4d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 907.80086954236981,
+            "y": 240.19531348592341
+          },
+          "nodeIndex": "Award Membership",
+          "nodeLineageTag": "ab76d0a4-d855-5344-ab3d-19b4e5e26b0d",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 336.95980165242145,
+            "y": 147.27011956368176
+          },
+          "nodeIndex": "Award Shortlist",
+          "nodeLineageTag": "26720584-2296-5e4d-95bb-13d3a2eeb332",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1194.8079358844243,
+            "y": 417.59932255160919
+          },
+          "nodeIndex": "Calendar",
+          "nodeLineageTag": "5448b7ae-63bf-50a7-8e61-84b6a72a2795",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 307.22688635156283,
+            "y": -50
+          },
+          "nodeIndex": "Direction",
+          "nodeLineageTag": "fba02f23-253e-5a36-bfce-75a3e15b82c9",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 907.78111723048914,
+            "y": 527.56867366074562
+          },
+          "nodeIndex": "Obligation Fact",
+          "nodeLineageTag": "ff41f7f6-bd1b-5bfe-80b8-ca9dace99d67",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 130.04002508364181
+          },
+          "nodeIndex": "Product Service",
+          "nodeLineageTag": "a21c03d4-4ba6-573f-8834-4c4452a9418d",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 623.51008694667826,
+            "y": 115.80956700691536
+          },
+          "nodeIndex": "Publisher Control",
+          "nodeLineageTag": "29dbbe74-3461-54b9-acde-935290a8a369",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 656.61196346357906,
+            "y": 803.92869673875657
+          },
+          "nodeIndex": "Recipient",
+          "nodeLineageTag": "db181649-180c-5d2b-a96e-da6515b7aca3",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Усі таблиці",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Усі таблиці",
+  "defaultDiagram": "Усі таблиці"
+}

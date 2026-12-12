@@ -1,0 +1,218 @@
+table 'KPI Measures'
+	lineageTag: 870044ab-809c-57d8-9203-f49f67daff4d
+
+	/// Eligible actions including zero values.
+	measure 'Transaction Count' = COALESCE ( SUM ( 'Obligation Fact'[Actions] ), 0 )
+		formatString: #,0
+		lineageTag: 35e02501-b46c-54a0-8171-d9b50e8c4e57
+
+	/// Exact union of sign-specific award aliases in the active filter context.
+	measure 'Distinct Awards' = COALESCE ( DISTINCTCOUNT ( 'Award Membership'[Award Key] ), 0 )
+		formatString: #,0
+		lineageTag: 9b35abea-3cc5-5ccf-85fc-d802474a3a2e
+
+	/// Observed legal recipient aliases with a structurally valid source ID.
+	measure 'Distinct Recipients' =
+			COALESCE (
+			    CALCULATE ( DISTINCTCOUNT ( 'Obligation Fact'[Recipient Key] ), KEEPFILTERS ( 'Obligation Fact'[Recipient Key] <> 0 ) ),
+			    0
+			)
+		formatString: #,0
+		lineageTag: 48406a78-3239-5b2d-bfd1-0503fa5dd0d4
+
+	/// Exact positive cents in the selection.
+	measure 'Positive Cents' =
+			COALESCE (
+			    CALCULATE ( SUM ( 'Obligation Fact'[Signed Cents] ), KEEPFILTERS ( 'Direction'[Direction Key] = 1 ) ), 0
+			)
+		formatString: #,0
+		isHidden
+		lineageTag: 5ac806f5-a509-5c14-9d39-dddf9ca9fee4
+
+	/// Exact absolute deobligation cents in the selection.
+	measure 'Reduction Cents' =
+			-COALESCE (
+			    CALCULATE ( SUM ( 'Obligation Fact'[Signed Cents] ), KEEPFILTERS ( 'Direction'[Direction Key] = 2 ) ), 0
+			)
+		formatString: #,0
+		isHidden
+		lineageTag: b9aac1fa-ebf1-54f7-8bcb-1c20bfa40940
+
+	/// Gross positive federal action obligations in USD.
+	measure 'Gross Positive Obligations' = IF ( [Transaction Count] > 0, CURRENCY ( DIVIDE ( [Positive Cents], 100 ) ) )
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 59d7b254-70d9-5e69-8782-1eb5c3b36105
+
+	/// Absolute value of negative federal action obligations in USD.
+	measure Deobligations = IF ( [Transaction Count] > 0, CURRENCY ( DIVIDE ( [Reduction Cents], 100 ) ) )
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: a6e3a8a9-8400-5c04-b8cc-86b1b13d7133
+
+	/// Sum of signed federal action obligations in USD.
+	measure 'Net Obligations' =
+			IF (
+			    [Transaction Count] > 0, CURRENCY ( DIVIDE ( SUM ( 'Obligation Fact'[Signed Cents] ), 100 ) )
+			)
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 1237a7fd-6c08-50b0-aff0-cc115f3682a9
+
+	/// Absolute negative amounts divided by positives. Blank without positive obligations.
+	measure 'Adjustment-to-Positive Ratio' = DIVIDE ( [Reduction Cents], [Positive Cents] )
+		formatString: 0.00%;(0.00%);0.00%
+		lineageTag: 69d05773-c8d5-5f73-9ced-aba868954734
+
+	/// FY2024 change versus FY2023 across shared selected fiscal months. A balance with no comparison is blank.
+	measure 'Fiscal Year Change' =
+			VAR Months23 = CALCULATETABLE ( VALUES ( 'Calendar'[Fiscal Month] ), KEEPFILTERS ( 'Calendar'[Fiscal Year] = 2023 ) )
+			VAR Months24 = CALCULATETABLE ( VALUES ( 'Calendar'[Fiscal Month] ), KEEPFILTERS ( 'Calendar'[Fiscal Year] = 2024 ) )
+			VAR AlignedMonths = INTERSECT ( Months23, Months24 )
+			VAR Prior = CALCULATE ( [Net Obligations], KEEPFILTERS ( 'Calendar'[Fiscal Year] = 2023 ), KEEPFILTERS ( AlignedMonths ) )
+			VAR Later = CALCULATE ( [Net Obligations], KEEPFILTERS ( 'Calendar'[Fiscal Year] = 2024 ), KEEPFILTERS ( AlignedMonths ) )
+			RETURN IF ( NOT ISBLANK ( Prior ) && NOT ISBLANK ( Later ), DIVIDE ( Later - Prior, Prior ) )
+		formatString: 0.00%;(0.00%);0.00%
+		lineageTag: b51a32d5-efad-5604-99d6-989a7a6ad1e9
+
+	/// Top five identified recipients divided by all selected positive obligations.
+	measure 'Top 5 Concentration' =
+			VAR SelectedRecipients = ALLSELECTED ( 'Recipient' )
+			VAR RankedAmounts =
+			    FILTER (
+			        ADDCOLUMNS ( SelectedRecipients, "@PositiveCents", CALCULATE ( [Positive Cents] ) ),
+			        'Recipient'[Recipient Key] <> 0 && [@PositiveCents] > 0
+			    )
+			VAR SelectedPositive = CALCULATE ( [Positive Cents], SelectedRecipients )
+			VAR Leading = TOPN ( 5, RankedAmounts, [@PositiveCents], DESC, 'Recipient'[Recipient Key], ASC )
+			RETURN DIVIDE ( SUMX ( Leading, [@PositiveCents] ) + 0, SelectedPositive )
+		formatString: 0.00%;(0.00%);0.00%
+		lineageTag: 4d2ae1de-3962-5c2f-9ea3-ca9f5e809dc3
+
+	/// Top ten identified recipients divided by all selected positive obligations.
+	measure 'Top 10 Concentration' =
+			VAR SelectedRecipients = ALLSELECTED ( 'Recipient' )
+			VAR RankedAmounts =
+			    FILTER (
+			        ADDCOLUMNS ( SelectedRecipients, "@PositiveCents", CALCULATE ( [Positive Cents] ) ),
+			        'Recipient'[Recipient Key] <> 0 && [@PositiveCents] > 0
+			    )
+			VAR SelectedPositive = CALCULATE ( [Positive Cents], SelectedRecipients )
+			VAR Leading = TOPN ( 10, RankedAmounts, [@PositiveCents], DESC, 'Recipient'[Recipient Key], ASC )
+			RETURN DIVIDE ( SUMX ( Leading, [@PositiveCents] ) + 0, SelectedPositive )
+		formatString: 0.00%;(0.00%);0.00%
+		lineageTag: f17a61ea-709f-5e20-a489-687f5cab724a
+
+	/// Largest identified positive amount divided by total selected positives.
+	measure 'Leading Recipient Share' =
+			VAR SelectedRecipients = ALLSELECTED ( 'Recipient' )
+			VAR RankedAmounts =
+			    FILTER (
+			        ADDCOLUMNS ( SelectedRecipients, "@PositiveCents", CALCULATE ( [Positive Cents] ) ),
+			        'Recipient'[Recipient Key] <> 0 && [@PositiveCents] > 0
+			    )
+			VAR SelectedPositive = CALCULATE ( [Positive Cents], SelectedRecipients )
+			VAR Leading = TOPN ( 1, RankedAmounts, [@PositiveCents], DESC, 'Recipient'[Recipient Key], ASC )
+			RETURN DIVIDE ( SUMX ( Leading, [@PositiveCents] ) + 0, SelectedPositive )
+		formatString: 0.00%;(0.00%);0.00%
+		lineageTag: 40d431a9-7a03-5059-9642-f7748e4e2cf4
+
+	/// Running positive share in descending positive amount, keyed for tied suppliers.
+	measure 'Cumulative Supplier Share' =
+			VAR SelectedRecipients = ALLSELECTED ( 'Recipient' )
+			VAR RankedAmounts =
+			    FILTER (
+			        ADDCOLUMNS ( SelectedRecipients, "@PositiveCents", CALCULATE ( [Positive Cents] ) ),
+			        'Recipient'[Recipient Key] <> 0 && [@PositiveCents] > 0
+			    )
+			VAR SelectedPositive = CALCULATE ( [Positive Cents], SelectedRecipients )
+			VAR RecipientKey = SELECTEDVALUE ( 'Recipient'[Recipient Key] )
+			VAR AtRow = [Positive Cents]
+			VAR AtOrAbove =
+			    FILTER (
+			        RankedAmounts,
+			        [@PositiveCents] > AtRow ||
+			            ( [@PositiveCents] = AtRow && 'Recipient'[Recipient Key] <= RecipientKey )
+			    )
+			RETURN IF (
+			    ISINSCOPE ( 'Recipient'[Recipient] ) && RecipientKey <> 0 && AtRow > 0,
+			    DIVIDE ( SUMX ( AtOrAbove, [@PositiveCents] ), SelectedPositive )
+			)
+		formatString: 0.00%;(0.00%);0.00%
+		lineageTag: 28af59d6-000d-50f0-8492-31d2a7b85ef2
+
+	/// Squared positive obligation shares of identified recipients on a 0–10,000 scale.
+	measure HHI =
+			VAR SelectedRecipients = ALLSELECTED ( 'Recipient' )
+			VAR RankedAmounts =
+			    FILTER (
+			        ADDCOLUMNS ( SelectedRecipients, "@PositiveCents", CALCULATE ( [Positive Cents] ) ),
+			        'Recipient'[Recipient Key] <> 0 && [@PositiveCents] > 0
+			    )
+			VAR SelectedPositive = CALCULATE ( [Positive Cents], SelectedRecipients )
+			VAR IdentifiedPositive = SUMX ( RankedAmounts, [@PositiveCents] )
+			RETURN IF ( IdentifiedPositive > 0,
+			    10000 * SUMX ( RankedAmounts, POWER ( DIVIDE ( [@PositiveCents], IdentifiedPositive ), 2 ) )
+			)
+		formatString: 0.00
+		lineageTag: 6cbdd227-6913-56d7-a3f3-617d3b7749aa
+
+	/// Exact signed net less the independently split positive and negative bridge.
+	measure 'Signed Bridge Residual' =
+			IF (
+			    [Transaction Count] > 0,
+			    CURRENCY ( DIVIDE ( SUM ( 'Obligation Fact'[Signed Cents] ) - [Positive Cents] + [Reduction Cents], 100 ) )
+			)
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 3f1171b2-d1f8-55e9-ad7b-0cdf9c5606dc
+
+	/// Matched Treasury monthly net. Blank under recipient, PSC or direction filtering.
+	measure 'Publisher Net Obligations' =
+			IF (
+			    NOT ( ISFILTERED ( 'Recipient' ) || ISFILTERED ( 'Product Service' ) || ISFILTERED ( 'Direction' ) ),
+			    VAR Matched = SUM ( 'Publisher Control'[Publisher Net Cents] )
+			    RETURN IF ( NOT ISBLANK ( Matched ), CURRENCY ( DIVIDE ( Matched, 100 ) ) )
+			)
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: d5b1a81a-97a3-5613-ad73-086d30c8bec1
+
+	/// Signed difference against the same-publisher control, only with matching scope.
+	measure 'Publisher Residual' =
+			VAR Reference = [Publisher Net Obligations]
+			VAR Actual = [Net Obligations]
+			RETURN IF ( NOT ISBLANK ( Reference ) && NOT ISBLANK ( Actual ), Actual - Reference )
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 7167b8c1-5804-5fc4-bf36-e0da5a00cc88
+
+	/// Absolute reductions for a shortlist row with a qualifying negative action.
+	measure 'Award Deobligations' =
+			VAR Reduced =
+			    -CALCULATE ( SUM ( 'Award Shortlist'[Signed Cents] ), KEEPFILTERS ( 'Direction'[Direction Key] = 2 ) )
+			RETURN IF ( Reduced > 0, CURRENCY ( DIVIDE ( Reduced, 100 ) ) )
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: d0a0795c-401b-5490-b6f5-1cb6fde68f5c
+
+	/// Net activity for shortlist rows containing a deobligation in the selection.
+	measure 'Award Net Obligations' =
+			IF ( NOT ISBLANK ( [Award Deobligations] ),
+			    CURRENCY ( DIVIDE ( SUM ( 'Award Shortlist'[Signed Cents] ), 100 ) )
+			)
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 650cfb09-10db-5b5e-9520-17787ecc4c8a
+
+	/// Largest observed absolute adjustment within eligible rows of a shortlisted award.
+	measure 'Largest Award Reduction' =
+			IF ( NOT ISBLANK ( [Award Deobligations] ),
+			    CURRENCY ( DIVIDE ( MAX ( 'Award Shortlist'[Largest Reduction Cents] ), 100 ) )
+			)
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 71402b3c-274d-5efc-b711-133e6cba4b5c
+
+	column 'Private Measure Key'
+		dataType: int64
+		isHidden
+		lineageTag: 29eb627a-1e0d-53f0-ac7c-543614344919
+		summarizeBy: none
+		sourceColumn: Private Measure Key
+
+	partition 'KPI Measures' = m
+		mode: import
+		source = Table.TransformColumnTypes(#table({"Private Measure Key"}, {{1}}), {{"Private Measure Key", Int64.Type}})
+

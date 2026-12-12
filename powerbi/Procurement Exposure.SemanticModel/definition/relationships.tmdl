@@ -1,0 +1,52 @@
+relationship 9707910b-1152-52a8-9fbd-af0173e000c0
+	fromColumn: 'Obligation Fact'.Date
+	toColumn: Calendar.Date
+
+relationship 66a5ac0d-24f9-5084-87a7-ae8f3d281c40
+	fromColumn: 'Obligation Fact'.'Recipient Key'
+	toColumn: Recipient.'Recipient Key'
+
+relationship fb3bec5c-1349-5926-89fa-ee4cc21a6e1f
+	fromColumn: 'Obligation Fact'.'PSC Key'
+	toColumn: 'Product Service'.'PSC Key'
+
+relationship 835d9f67-890d-5f33-b412-26eec2109a11
+	fromColumn: 'Obligation Fact'.'Direction Key'
+	toColumn: Direction.'Direction Key'
+
+relationship 92ce8b34-a28d-5742-8375-963e24dc5e68
+	fromColumn: 'Award Membership'.Date
+	toColumn: Calendar.Date
+
+relationship 13964591-d948-5e62-87f6-16dd38dd5e99
+	fromColumn: 'Award Membership'.'Recipient Key'
+	toColumn: Recipient.'Recipient Key'
+
+relationship 121ff2e5-5380-5203-abbc-efa7ee602d80
+	fromColumn: 'Award Membership'.'PSC Key'
+	toColumn: 'Product Service'.'PSC Key'
+
+relationship c0d67387-7481-50aa-96b4-db063d749112
+	fromColumn: 'Award Membership'.'Direction Key'
+	toColumn: Direction.'Direction Key'
+
+relationship 5921301a-b449-5ed4-b9e9-77fd49432153
+	fromColumn: 'Award Shortlist'.Date
+	toColumn: Calendar.Date
+
+relationship 7a168e48-6413-514e-95f4-7342c9bd178c
+	fromColumn: 'Award Shortlist'.'Recipient Key'
+	toColumn: Recipient.'Recipient Key'
+
+relationship 4c3b9e22-3c98-5a4c-9ca8-f135d7be32d1
+	fromColumn: 'Award Shortlist'.'PSC Key'
+	toColumn: 'Product Service'.'PSC Key'
+
+relationship 4a8bbc36-095f-560c-83b9-34638b86a7f9
+	fromColumn: 'Award Shortlist'.'Direction Key'
+	toColumn: Direction.'Direction Key'
+
+relationship e2beb460-9648-59aa-888f-668d12a05787
+	fromColumn: 'Publisher Control'.Date
+	toColumn: Calendar.Date
+

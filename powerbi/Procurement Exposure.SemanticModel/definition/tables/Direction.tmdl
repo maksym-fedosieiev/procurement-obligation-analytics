@@ -1,0 +1,27 @@
+table Direction
+	lineageTag: fba02f23-253e-5a36-bfce-75a3e15b82c9
+
+	column 'Direction Key'
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 473ed7b9-9d6f-5d32-9bdc-70ba8abaf24c
+		summarizeBy: none
+		sourceColumn: Direction Key
+
+	column Direction
+		dataType: string
+		lineageTag: e1bf8997-a20d-5d11-9d49-15b28ee06a2b
+		summarizeBy: none
+		sourceColumn: Direction
+		sortByColumn: 'Direction Key'
+
+	partition Direction = m
+		mode: import
+		source =
+				let
+				    Rows = #table({"Direction Key", "Direction"}, {{1, "Positive"}, {2, "Deobligation"}, {3, "Zero-value"}}),
+				    Typed = Table.TransformColumnTypes(Rows, {{"Direction Key", Int64.Type}, {"Direction", type text}})
+				in
+				    Typed
+

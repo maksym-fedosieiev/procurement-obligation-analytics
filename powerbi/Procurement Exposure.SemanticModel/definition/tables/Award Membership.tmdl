@@ -1,0 +1,58 @@
+table 'Award Membership'
+	isHidden
+	lineageTag: ab76d0a4-d855-5344-ab3d-19b4e5e26b0d
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 5068b3f8-83ae-54b4-a4b5-65702895fef9
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Recipient Key'
+		dataType: int64
+		isHidden
+		lineageTag: 13fb547c-0063-59ef-99bf-2058c751287d
+		summarizeBy: none
+		sourceColumn: Recipient Key
+
+	column 'PSC Key'
+		dataType: string
+		isHidden
+		lineageTag: a73efbf6-7e51-5cb9-a839-a38e983f4e61
+		summarizeBy: none
+		sourceColumn: PSC Key
+
+	column 'Direction Key'
+		dataType: int64
+		isHidden
+		lineageTag: 63d79a22-cfba-5d9b-ab99-c4dfbd6bd97e
+		summarizeBy: none
+		sourceColumn: Direction Key
+
+	column 'Award Key'
+		dataType: int64
+		lineageTag: 9c2102ea-3294-57e8-aeac-d589d6945036
+		summarizeBy: none
+		sourceColumn: Award Key
+
+	partition 'Award Membership' = m
+		mode: import
+		source =
+				let
+				    Cells = #"Release Snapshot"[cells],
+				    Rows = List.Combine(List.Transform(Cells, (row) =>
+				        let
+				            Day = Date.FromText(row{0} & "-01", [Format = "yyyy-MM-dd", Culture = "en-US"])
+				        in
+				            List.Combine(List.Transform({0..2}, (index) =>
+				                List.Transform(row{index + 8}, (award) => {Day, row{1}, row{2}, index + 1, award}))))),
+				    Frame = Table.FromRows(Rows, {"Date", "Recipient Key", "PSC Key", "Direction Key", "Award Key"}),
+				    Typed = Table.TransformColumnTypes(Frame, {{"Date", type date}, {"Recipient Key", Int64.Type},
+				        {"PSC Key", type text}, {"Direction Key", Int64.Type}, {"Award Key", Int64.Type}})
+				in
+				    Typed
+

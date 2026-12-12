@@ -1,0 +1,71 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "FinancialOverview",
+  "displayName": "Financial Overview",
+  "displayOption": "FitToPage",
+  "width": 1400,
+  "height": 792,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F5F7F2'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "95c2290abee74b8c223d",
+      "target": "10ad17085bde3103295a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "95c2290abee74b8c223d",
+      "target": "44ff5e191a2f8a7a08d2",
+      "type": "DataFilter"
+    },
+    {
+      "source": "95c2290abee74b8c223d",
+      "target": "1b7c5f6d18d37c1da691",
+      "type": "DataFilter"
+    },
+    {
+      "source": "95c2290abee74b8c223d",
+      "target": "cde15325cda809c6bb4d",
+      "type": "DataFilter"
+    },
+    {
+      "source": "95c2290abee74b8c223d",
+      "target": "9e5fa86e8b47cd849830",
+      "type": "DataFilter"
+    },
+    {
+      "source": "95c2290abee74b8c223d",
+      "target": "ed10153b756a186f4468",
+      "type": "DataFilter"
+    },
+    {
+      "source": "95c2290abee74b8c223d",
+      "target": "b84ccef1da438cb7741d",
+      "type": "DataFilter"
+    }
+  ]
+}

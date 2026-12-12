@@ -1,0 +1,30 @@
+table Recipient
+	lineageTag: db181649-180c-5d2b-a96e-da6515b7aca3
+
+	column 'Recipient Key'
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: ea80c649-4b83-5577-85c6-9014408d3400
+		summarizeBy: none
+		sourceColumn: Recipient Key
+
+	column Recipient
+		dataType: string
+		lineageTag: 3d549bae-76ab-5bf5-a0ae-871058af4192
+		summarizeBy: none
+		sourceColumn: Recipient
+
+	partition Recipient = m
+		mode: import
+		source =
+				let
+				    Snapshot = #"Release Snapshot",
+				    Keys = List.Sort(List.Distinct(List.Transform(Snapshot[cells], each _{1}))),
+				    Rows = List.Transform(Keys, each {_, if _ = 0 then "Unidentified" else
+				        "R-" & Text.PadStart(Text.From(_, "en-US"), 5, "0")}),
+				    Typed = Table.TransformColumnTypes(Table.FromRows(Rows, {"Recipient Key", "Recipient"}),
+				        {{"Recipient Key", Int64.Type}, {"Recipient", type text}})
+				in
+				    Typed
+

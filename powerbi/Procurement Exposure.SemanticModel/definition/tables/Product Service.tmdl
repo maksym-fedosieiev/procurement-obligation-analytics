@@ -1,0 +1,33 @@
+table 'Product Service'
+	lineageTag: a21c03d4-4ba6-573f-8834-4c4452a9418d
+
+	column 'PSC Key'
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 72fbe6be-67a8-5ca3-9ba6-4b246437b283
+		summarizeBy: none
+		sourceColumn: PSC Key
+
+	column PSC
+		dataType: string
+		lineageTag: 00a5b364-e416-5099-816b-dd7819edcd6c
+		summarizeBy: none
+		sourceColumn: PSC
+
+	column Category
+		dataType: string
+		lineageTag: f901e437-5a68-511d-8983-17d293bdbef6
+		summarizeBy: none
+		sourceColumn: Category
+
+	partition 'Product Service' = m
+		mode: import
+		source =
+				let
+				    Rows = List.Transform(#"Release Snapshot"[categories], each {_{0}, if _{0} = "" then "Unclassified" else _{0}, _{1}}),
+				    Typed = Table.TransformColumnTypes(Table.FromRows(Rows, {"PSC Key", "PSC", "Category"}),
+				        {{"PSC Key", type text}, {"PSC", type text}, {"Category", type text}})
+				in
+				    Typed
+

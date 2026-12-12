@@ -1,0 +1,66 @@
+table 'Obligation Fact'
+	isHidden
+	lineageTag: ff41f7f6-bd1b-5bfe-80b8-ca9dace99d67
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 5b5fcb75-afca-579c-bf39-059659ad2fd9
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Recipient Key'
+		dataType: int64
+		isHidden
+		lineageTag: 3c8d9021-5851-55ef-8f78-7d924315b3a8
+		summarizeBy: none
+		sourceColumn: Recipient Key
+
+	column 'PSC Key'
+		dataType: string
+		isHidden
+		lineageTag: 2a949af4-8ba8-53cd-ae72-d267a176515a
+		summarizeBy: none
+		sourceColumn: PSC Key
+
+	column 'Direction Key'
+		dataType: int64
+		isHidden
+		lineageTag: ad84e733-2908-53cf-b44b-45d95c177792
+		summarizeBy: none
+		sourceColumn: Direction Key
+
+	column Actions
+		dataType: int64
+		lineageTag: 90143954-2d27-5c90-9977-b92951f6bdac
+		summarizeBy: none
+		sourceColumn: Actions
+
+	column 'Signed Cents'
+		dataType: int64
+		lineageTag: eeb8e813-0f56-5f36-9d4b-947512285a47
+		summarizeBy: none
+		sourceColumn: Signed Cents
+
+	partition 'Obligation Fact' = m
+		mode: import
+		source =
+				let
+				    Cells = #"Release Snapshot"[cells],
+				    Rows = List.Combine(List.Transform(Cells, (row) =>
+				        let
+				            Day = Date.FromText(row{0} & "-01", [Format = "yyyy-MM-dd", Culture = "en-US"]),
+				            Signed = {row{6}, -row{7}, 0}
+				        in
+				            List.RemoveNulls(List.Transform({0..2}, (index) =>
+				                if row{index + 3} > 0 then {Day, row{1}, row{2}, index + 1, row{index + 3}, Signed{index}}
+				                else null)))),
+				    Frame = Table.FromRows(Rows, {"Date", "Recipient Key", "PSC Key", "Direction Key", "Actions", "Signed Cents"}),
+				    Typed = Table.TransformColumnTypes(Frame, {{"Date", type date}, {"Recipient Key", Int64.Type},
+				        {"PSC Key", type text}, {"Direction Key", Int64.Type}, {"Actions", Int64.Type}, {"Signed Cents", Int64.Type}})
+				in
+				    Typed
+

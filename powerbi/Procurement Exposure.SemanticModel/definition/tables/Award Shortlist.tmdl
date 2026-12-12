@@ -1,0 +1,83 @@
+table 'Award Shortlist'
+	lineageTag: 26720584-2296-5e4d-95bb-13d3a2eeb332
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: f41969ef-15e1-5f39-9327-48559f2f55ac
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Recipient Key'
+		dataType: int64
+		isHidden
+		lineageTag: fe42ea35-b7d1-5e56-ac99-066336917cf0
+		summarizeBy: none
+		sourceColumn: Recipient Key
+
+	column 'PSC Key'
+		dataType: string
+		isHidden
+		lineageTag: 39f583c1-dfd5-503b-a1e6-5bf5b8b82224
+		summarizeBy: none
+		sourceColumn: PSC Key
+
+	column 'Direction Key'
+		dataType: int64
+		isHidden
+		lineageTag: 8b4a914c-dd15-594b-ace6-b2491808cefa
+		summarizeBy: none
+		sourceColumn: Direction Key
+
+	column Award
+		dataType: string
+		lineageTag: c0ab1b07-e537-53f0-b912-54d50f4c2faa
+		summarizeBy: none
+		sourceColumn: Award
+
+	column Actions
+		dataType: int64
+		isHidden
+		lineageTag: fbdf0571-c486-5ee1-ac56-3b52d703c2d7
+		summarizeBy: none
+		sourceColumn: Actions
+
+	column 'Signed Cents'
+		dataType: int64
+		isHidden
+		lineageTag: b9b05d7b-dbc1-59c1-a2f7-c7635a1d48b4
+		summarizeBy: none
+		sourceColumn: Signed Cents
+
+	column 'Largest Reduction Cents'
+		dataType: int64
+		isHidden
+		lineageTag: f6408df4-1b49-5a0d-b7bb-4d389557b5e7
+		summarizeBy: none
+		sourceColumn: Largest Reduction Cents
+
+	partition 'Award Shortlist' = m
+		mode: import
+		source =
+				let
+				    Cells = #"Release Snapshot"[award_cells],
+				    Rows = List.Combine(List.Transform(Cells, (row) =>
+				        let
+				            Day = Date.FromText(row{0} & "-01", [Format = "yyyy-MM-dd", Culture = "en-US"]),
+				            Label = "A-" & Text.PadStart(Text.From(row{3}, "en-US"), 5, "0"),
+				            Signed = {row{7}, -row{8}, 0}
+				        in
+				            List.RemoveNulls(List.Transform({0..2}, (index) =>
+				                if row{index + 4} > 0 then {Day, row{1}, row{2}, index + 1, Label, row{index + 4},
+				                    Signed{index}, if index = 1 then row{9} else 0} else null)))),
+				    Frame = Table.FromRows(Rows, {"Date", "Recipient Key", "PSC Key", "Direction Key", "Award", "Actions",
+				        "Signed Cents", "Largest Reduction Cents"}),
+				    Typed = Table.TransformColumnTypes(Frame, {{"Date", type date}, {"Recipient Key", Int64.Type},
+				        {"PSC Key", type text}, {"Direction Key", Int64.Type}, {"Award", type text}, {"Actions", Int64.Type},
+				        {"Signed Cents", Int64.Type}, {"Largest Reduction Cents", Int64.Type}})
+				in
+				    Typed
+
