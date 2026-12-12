@@ -65,4 +65,4 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Open the local dashboard while the server is running. These commands work with the public package alone. Use the separately held frozen snapshot for an exact analytical replay. A new USAspending download supports a fresh analysis at the latest available vintage. [Local dashboard](http://127.0.0.1:8000/dashboard/) · [Reproduction commands and reproducibility levels](docs/reproduction.md)
 
-This is an independent portfolio analysis developed with AI assistance. Original code is available under the [MIT License](LICENSE). Data and third-party materials retain their own terms. [Data and asset terms](data/README.md)
+Original code is available under the [MIT License](LICENSE). Data and third-party materials retain their own terms. [Data and asset terms](data/README.md)
