@@ -1,0 +1,2 @@
+# Python 3.12+ and SQLite 3.37+ from the Python standard library.
+# No third-party runtime packages.

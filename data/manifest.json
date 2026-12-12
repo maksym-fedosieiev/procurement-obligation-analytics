@@ -1,0 +1,219 @@
+{
+  "publisher": "U.S. Department of the Treasury · USAspending.gov",
+  "download_completed_utc": "2026-12-11T11:27:04+00:00",
+  "publisher_last_updated_observed": "12/10/2026",
+  "scope": {
+    "award_type_codes": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "time_period": [
+      {
+        "start_date": "2022-10-01",
+        "end_date": "2024-09-30"
+      }
+    ],
+    "agencies": [
+      {
+        "type": "awarding",
+        "tier": "subtier",
+        "name": "Forest Service",
+        "toptier_name": "Department of Agriculture"
+      }
+    ]
+  },
+  "columns": [
+    "contract_transaction_unique_key",
+    "contract_award_unique_key",
+    "action_date",
+    "action_date_fiscal_year",
+    "federal_action_obligation",
+    "awarding_agency_name",
+    "awarding_sub_agency_name",
+    "product_or_service_code",
+    "product_or_service_code_description",
+    "recipient_uei",
+    "recipient_parent_uei",
+    "award_type_code"
+  ],
+  "raw_included_in_public_package": false,
+  "assets": [
+    {
+      "file": "publisher-fiscal_year.json",
+      "bytes": 1500,
+      "sha256": "c029a6688b80b40f88609e65cdd6d2d9a40148de30e0c0366c375a61cb908e55",
+      "source_url": "https://api.usaspending.gov/api/v2/search/spending_over_time/",
+      "method": "POST",
+      "request_json": {
+        "filters": {
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "time_period": [
+            {
+              "start_date": "2022-10-01",
+              "end_date": "2024-09-30"
+            }
+          ],
+          "agencies": [
+            {
+              "type": "awarding",
+              "tier": "subtier",
+              "name": "Forest Service",
+              "toptier_name": "Department of Agriculture"
+            }
+          ]
+        },
+        "group": "fiscal_year",
+        "spending_level": "transactions"
+      },
+      "completed_utc": "2026-12-11T11:23:40+00:00"
+    },
+    {
+      "file": "publisher-month.json",
+      "bytes": 9768,
+      "sha256": "0166c3c7848c84b7bec3f7915349e6c3d685250aaac21f7ae9176668abd575ad",
+      "source_url": "https://api.usaspending.gov/api/v2/search/spending_over_time/",
+      "method": "POST",
+      "request_json": {
+        "filters": {
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "time_period": [
+            {
+              "start_date": "2022-10-01",
+              "end_date": "2024-09-30"
+            }
+          ],
+          "agencies": [
+            {
+              "type": "awarding",
+              "tier": "subtier",
+              "name": "Forest Service",
+              "toptier_name": "Department of Agriculture"
+            }
+          ]
+        },
+        "group": "month",
+        "spending_level": "transactions"
+      },
+      "completed_utc": "2026-12-11T11:23:41+00:00"
+    },
+    {
+      "file": "publisher-checkpoint.json",
+      "bytes": 1494,
+      "sha256": "43af8df5b454fdd684e64592a87b2b74d21f6f42fc8f402eb2774f96b2c14e09",
+      "source_url": "https://api.usaspending.gov/api/v2/search/spending_over_time/",
+      "method": "POST",
+      "request_json": {
+        "filters": {
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "time_period": [
+            {
+              "start_date": "2023-09-27",
+              "end_date": "2023-10-05"
+            }
+          ],
+          "agencies": [
+            {
+              "type": "awarding",
+              "tier": "subtier",
+              "name": "Forest Service",
+              "toptier_name": "Department of Agriculture"
+            }
+          ]
+        },
+        "group": "fiscal_year",
+        "spending_level": "transactions"
+      },
+      "completed_utc": "2026-12-11T11:23:42+00:00"
+    },
+    {
+      "file": "publisher-counts.json",
+      "bytes": 91,
+      "sha256": "7bbc1fbb35cf59286a396402f2cfc4813374c78e35990c283df1e6ef89ef1472",
+      "source_url": "https://api.usaspending.gov/api/v2/search/spending_by_transaction_count/",
+      "method": "POST",
+      "request_json": {
+        "filters": {
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "time_period": [
+            {
+              "start_date": "2022-10-01",
+              "end_date": "2024-09-30"
+            }
+          ],
+          "agencies": [
+            {
+              "type": "awarding",
+              "tier": "subtier",
+              "name": "Forest Service",
+              "toptier_name": "Department of Agriculture"
+            }
+          ]
+        }
+      },
+      "completed_utc": "2026-12-11T11:23:44+00:00"
+    },
+    {
+      "file": "publisher-checkpoint-counts.json",
+      "bytes": 90,
+      "sha256": "4663cb2c337e704b5add70bfd3a1f1976fe23b2ad9c6ccd7b4f1dd4bb3cc8f0b",
+      "source_url": "https://api.usaspending.gov/api/v2/search/spending_by_transaction_count/",
+      "method": "POST",
+      "request_json": {
+        "filters": {
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "time_period": [
+            {
+              "start_date": "2023-09-27",
+              "end_date": "2023-10-05"
+            }
+          ],
+          "agencies": [
+            {
+              "type": "awarding",
+              "tier": "subtier",
+              "name": "Forest Service",
+              "toptier_name": "Department of Agriculture"
+            }
+          ]
+        }
+      },
+      "completed_utc": "2026-12-11T11:23:46+00:00"
+    },
+    {
+      "file": "contract-actions.zip",
+      "bytes": 1864715,
+      "sha256": "2a3f0f80989d3d3ef8b62c5e38570ce2902d1b855552011c1dd64c17b98050e5",
+      "method": "GET",
+      "request_json": null,
+      "completed_utc": "2026-12-11T11:27:04+00:00"
+    }
+  ],
+  "transaction_export_request": "https://api.usaspending.gov/api/v2/download/transactions/"
+}

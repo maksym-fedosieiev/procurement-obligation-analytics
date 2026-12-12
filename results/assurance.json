@@ -1,0 +1,45 @@
+{
+  "source_identifier_status_counts": {
+    "parent_identified": 77322,
+    "parent_missing": 45,
+    "recipient_identified": 77367
+  },
+  "psc_count_including_unclassified": 903,
+  "psc_with_multiple_nonempty_labels": 3,
+  "awards_with_multiple_actions": 11377,
+  "awards_with_multiple_recipients": 0,
+  "distinct_action_keys_verified": 77367,
+  "decimal_slices_by_grain": {
+    "award": 54693,
+    "checkpoint_date": 9,
+    "checkpoint_total": 1,
+    "checkpoint_year": 2,
+    "fiscal_year": 2,
+    "month": 24,
+    "psc": 903,
+    "recipient": 8974,
+    "total": 1
+  },
+  "publisher_comparisons": 32,
+  "publisher_nonzero_residuals": 0,
+  "parent_sensitivity": {
+    "proxy": {
+      "gross_cents": 743884635079,
+      "identified_gross_cents": 743884635079,
+      "unidentified_gross_cents": 0,
+      "positive_recipients_identified": 8039,
+      "top1_cents": 31866949151,
+      "top1_share_floor_pct": "4.283856",
+      "top1_share_ceiling_pct": "4.283856",
+      "top5_cents": 83654104913,
+      "top5_share_pct": "11.245575",
+      "top10_cents": 126066641759,
+      "top10_share_pct": "16.947069",
+      "hhi_identified": "52.026643"
+    },
+    "conflicting_parent_recipients": 508,
+    "conflicting_parent_positive_cents": 159313440393,
+    "unresolved_parent_positive_cents": 159472549059,
+    "proxy_mapped_positive_cents": 584412086020
+  }
+}

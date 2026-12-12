@@ -1,0 +1,16 @@
+{
+  "award_type_codes": ["A", "B", "C", "D"],
+  "awarding_agency": "Department of Agriculture",
+  "awarding_subagency": "Forest Service",
+  "comparison": {"start": "2022-10-01", "end": "2024-09-30"},
+  "checkpoint": {"start": "2023-09-27", "end": "2023-10-05"},
+  "review": {
+    "positive_min_cents": 100000000,
+    "top_recipient_min_pct": 40,
+    "strict_positive_min_cents": 200000000,
+    "strict_top_recipient_min_pct": 50,
+    "adjustment_min_cents": 100000000,
+    "adjustment_to_positive_min_pct": 25,
+    "award_shortlist_size": 15
+  }
+}

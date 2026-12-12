@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Procurement Exposure · Forest Service</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div>
+        <p class="organization">USDA Forest Service <span>·</span> Prime contract actions</p>
+        <h1>Procurement exposure <span>&amp; obligation reconciliation</span></h1>
+        <p class="context">Registered obligations in USD. Fiscal years start on October 1.</p>
+      </div>
+      <dl class="source">
+        <div><dt>Coverage</dt><dd id="coverage">FY2023–FY2024</dd></div>
+        <div><dt>Extract</dt><dd id="vintage">Loading…</dd></div>
+        <div><dt>Publisher</dt><dd><a href="https://www.usaspending.gov/">USAspending.gov</a></dd></div>
+      </dl>
+    </div>
+  </header>
+  <main class="container">
+    <nav class="views" role="tablist" aria-label="Report views">
+      <button role="tab" id="tab-financial" aria-controls="view-financial" aria-selected="true">Financial overview</button>
+      <button role="tab" id="tab-concentration" aria-controls="view-concentration" aria-selected="false" tabindex="-1">Supplier &amp; category</button>
+      <button role="tab" id="tab-reconciliation" aria-controls="view-reconciliation" aria-selected="false" tabindex="-1">Adjustments &amp; reconciliation</button>
+    </nav>
+    <form class="filters" id="filters" aria-label="Report filters">
+      <label>Fiscal year<select id="fy" name="fy"><option value="all">Both years</option></select></label>
+      <label>Start month<select id="from" name="from"><option value="">First available</option></select></label>
+      <label>End month<select id="through" name="through"><option value="">Last available</option></select></label>
+      <label>Recipient<select id="recipient" name="recipient"><option value="all">All recipients</option></select></label>
+      <label>Product or service code<select id="psc" name="psc"><option value="all">All PSCs</option></select></label>
+      <label>Action direction<select id="direction" name="direction">
+        <option value="all">All directions</option><option value="positive">Positive</option>
+        <option value="negative">Deobligations</option><option value="zero">Zero-value</option>
+      </select></label>
+      <button class="reset" type="reset">Reset filters</button>
+    </form>
+    <p class="selection" id="selection" role="status" aria-live="polite">Loading the verified aggregate export…</p>
+    <section class="metrics" aria-label="Selected financial totals">
+      <div><span>Net obligations</span><strong id="net">—</strong></div>
+      <div><span>Gross positive</span><strong id="gross">—</strong></div>
+      <div><span>Deobligations</span><strong id="negative">—</strong></div>
+      <div><span>Actions</span><strong id="actions">—</strong></div>
+      <div><span>Distinct awards</span><strong id="awards">—</strong></div>
+      <div><span>Identified recipients</span><strong id="recipients">—</strong></div>
+    </section>
+    <p id="empty" class="empty" hidden>No actions match the current filters. Adjust the selection or reset all filters.</p>
+    <section id="view-financial" class="view" role="tabpanel" aria-labelledby="tab-financial" tabindex="0">
+      <div class="columns overview-charts">
+        <section class="panel chart-panel">
+          <header class="panel-header"><div><h2>Monthly obligations</h2><p>Action month · signed net and positive commitments</p></div><span class="units">USD</span></header>
+          <div class="legend"><span><i class="swatch teal"></i>Gross positive</span><span><i class="swatch ink"></i>Net</span><span><i class="swatch copper"></i>Signed deobligations</span></div>
+          <canvas id="trend" aria-hidden="true"></canvas>
+          <details><summary>Monthly values</summary><div id="monthly-table" class="table-wrap"></div></details>
+        </section>
+        <section class="panel chart-panel">
+          <header class="panel-header"><div><h2>Obligation bridge</h2><p>Gross positive less deobligations</p></div><span class="units">USD</span></header>
+          <canvas id="bridge" aria-hidden="true"></canvas>
+          <p id="bridge-caption" class="panel-note"></p>
+        </section>
+      </div>
+      <section class="panel">
+        <header class="panel-header"><div><h2>Fiscal period comparisons</h2><p>Distinct awards and recipients are counted within each period.</p></div></header>
+        <div id="fiscal-table" class="table-wrap"></div>
+      </section>
+    </section>
+    <section id="view-concentration" class="view" role="tabpanel" aria-labelledby="tab-concentration" tabindex="0" hidden>
+      <div class="columns concentration-charts">
+        <section class="panel">
+          <header class="panel-header"><div><h2>Recipient concentration</h2><p>Share of selected gross positive obligations</p></div></header>
+          <div id="concentration-stats" class="submetrics"></div>
+          <canvas id="pareto" aria-hidden="true"></canvas>
+          <p id="coverage-note" class="panel-note"></p>
+        </section>
+        <section class="panel">
+          <header class="panel-header"><div><h2>Top recipients</h2><p>Select an alias to filter the report.</p></div></header>
+          <div id="recipient-table" class="table-wrap"></div>
+        </section>
+      </div>
+      <section class="panel">
+        <header class="panel-header"><div><h2>Leading product and service categories</h2><p>Ranked by positive obligations. Select a PSC to investigate.</p></div></header>
+        <div id="psc-table" class="table-wrap"></div>
+      </section>
+    </section>
+    <section id="view-reconciliation" class="view" role="tabpanel" aria-labelledby="tab-reconciliation" tabindex="0" hidden>
+      <div class="columns">
+        <section class="panel">
+          <header class="panel-header"><div><h2>Adjustment hotspots</h2><p>Recipients and PSCs with the largest absolute deobligations.</p></div></header>
+          <div id="adjustment-table" class="table-wrap"></div>
+        </section>
+        <section class="panel">
+          <header class="panel-header"><div><h2>Publisher reconciliation</h2><p>Matched USAspending controls for the frozen extract.</p></div></header>
+          <p class="panel-note" id="control-status"></p>
+          <div id="control-table" class="table-wrap"></div>
+        </section>
+      </div>
+      <section class="panel">
+        <header class="panel-header"><div><h2>Award trace-back shortlist</h2><p>Selected detail from the 15 largest award-level deobligations in the full extract.</p></div></header>
+        <div id="award-table" class="table-wrap"></div>
+      </section>
+    </section>
+    <footer class="footnote">Recipient and award aliases apply to this extract. <a href="../docs/methodology.md">Metric definitions</a> · <a href="../results/reconciliation.csv">Control export</a></footer>
+  </main>
+</body>
+</html>

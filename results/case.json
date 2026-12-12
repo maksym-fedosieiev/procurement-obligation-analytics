@@ -1,0 +1,97 @@
+{
+  "revision": "fy2023-fy2024-v1",
+  "input_sha256": "2a3f0f80989d3d3ef8b62c5e38570ce2902d1b855552011c1dd64c17b98050e5",
+  "total": {
+    "grain": "total",
+    "slice": "all",
+    "actions": 77367,
+    "awards": 54693,
+    "recipients": 8974,
+    "positive_actions": 57553,
+    "negative_actions": 6438,
+    "zero_actions": 13376,
+    "gross_cents": 743884635079,
+    "negative_cents": 32422313754,
+    "net_cents": 711462321325
+  },
+  "fiscal_net_change_cents": 56067238153,
+  "fiscal_net_change_pct": "17.109447",
+  "concentration": [
+    {
+      "grain": "fiscal_year",
+      "slice": "2023",
+      "gross_cents": 338526126071,
+      "identified_gross_cents": 338526126071,
+      "unidentified_gross_cents": 0,
+      "positive_recipients_identified": 5857,
+      "top1_cents": 8000000000,
+      "top1_share_floor_pct": "2.363185",
+      "top1_share_ceiling_pct": "2.363185",
+      "top5_cents": 31109286439,
+      "top5_share_pct": "9.189626",
+      "top10_cents": 48739972674,
+      "top10_share_pct": "14.397699",
+      "hhi_identified": "40.947446"
+    },
+    {
+      "grain": "fiscal_year",
+      "slice": "2024",
+      "gross_cents": 405358509008,
+      "identified_gross_cents": 405358509008,
+      "unidentified_gross_cents": 0,
+      "positive_recipients_identified": 6113,
+      "top1_cents": 23866949151,
+      "top1_share_floor_pct": "5.887862",
+      "top1_share_ceiling_pct": "5.887862",
+      "top5_cents": 57967708442,
+      "top5_share_pct": "14.300356",
+      "top10_cents": 85032173154,
+      "top10_share_pct": "20.977029",
+      "hhi_identified": "75.979418"
+    },
+    {
+      "grain": "total",
+      "slice": "all",
+      "gross_cents": 743884635079,
+      "identified_gross_cents": 743884635079,
+      "unidentified_gross_cents": 0,
+      "positive_recipients_identified": 8083,
+      "top1_cents": 31866949151,
+      "top1_share_floor_pct": "4.283856",
+      "top1_share_ceiling_pct": "4.283856",
+      "top5_cents": 83421615158,
+      "top5_share_pct": "11.214322",
+      "top10_cents": 125834152004,
+      "top10_share_pct": "16.915815",
+      "hhi_identified": "51.927046"
+    }
+  ],
+  "checkpoint": {
+    "grain": "checkpoint_total",
+    "slice": "all",
+    "actions": 1475,
+    "awards": 1405,
+    "recipients": 928,
+    "positive_actions": 1103,
+    "negative_actions": 92,
+    "zero_actions": 280,
+    "gross_cents": 25679715800,
+    "negative_cents": 318889840,
+    "net_cents": 25360825960,
+    "psc_count": 273
+  },
+  "review_counts": {
+    "monitor": 781,
+    "sourcing_review": 122
+  },
+  "strict_sourcing_review_count": 67,
+  "adjustment_review_count": 9,
+  "evidence": {
+    "signed_bridge_and_periods": "finance.csv",
+    "supplier_ranks": "recipient_ranks.csv",
+    "category_priority_and_sensitivity": "category_review.csv",
+    "award_screening": "adjustment_awards.csv",
+    "publisher_comparison": "reconciliation.csv",
+    "data_quality_and_parent_proxy": "assurance.json"
+  }
+}

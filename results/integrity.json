@@ -1,0 +1,64 @@
+{
+  "files": [
+    {
+      "path": "data/manifest.json",
+      "bytes": 5971,
+      "sha256": "c925e80af5a549459bdb403c87a57e759071e60ba1da0c77ec10788a7e0d242c"
+    },
+    {
+      "path": "figures/adjustments-reconciliation.png",
+      "bytes": 158214,
+      "sha256": "9032afacef0e06b7c8cce78af5690547103b121fb10783b28114f0982b0293c3"
+    },
+    {
+      "path": "figures/financial-overview.png",
+      "bytes": 123978,
+      "sha256": "a30fd3610ef0a0743d9ad3c9518a87989ed5293a83fca17630d6c1c8ce0f5d6b"
+    },
+    {
+      "path": "figures/supplier-concentration.png",
+      "bytes": 188534,
+      "sha256": "5b99996222dd1b3d9efe359a5f88b01cc17a0e28fba99f140bdb9b9df852ec7b"
+    },
+    {
+      "path": "results/adjustment_awards.csv",
+      "bytes": 969,
+      "sha256": "aaf431301c91bd7c04ad91dccc3eed7721fc9cda348942b5872f72bc6f7cb498"
+    },
+    {
+      "path": "results/assurance.json",
+      "bytes": 1356,
+      "sha256": "d189197af05b14583427486fe95f220a753f8991a5a2efb99196b145a5f20bcc"
+    },
+    {
+      "path": "results/case.json",
+      "bytes": 2928,
+      "sha256": "906a7d46e1055dca1d4ac1b614d4f7de3b6c7cd8607184725dbbdd4b3fd4ea00"
+    },
+    {
+      "path": "results/category_review.csv",
+      "bytes": 183001,
+      "sha256": "af9adb6963dbf8ff3d303a78f6b6c9dbe49c7e613fe6e98952f74cf21f1e77c7"
+    },
+    {
+      "path": "results/dashboard.json",
+      "bytes": 2256263,
+      "sha256": "5213a2bcdeba92ded1eb9e9cae7a7d6b58537eef72f029a77159a0b18a9edf00"
+    },
+    {
+      "path": "results/finance.csv",
+      "bytes": 3107,
+      "sha256": "5f7f7dce4f5f3ad3e0dfa9f6e6d539a8b18ab4fc1748ee2a5714d49f93137adb"
+    },
+    {
+      "path": "results/recipient_ranks.csv",
+      "bytes": 2500,
+      "sha256": "569d6ec2280054690c36bf90ac734884a144007df3538189d841cc7fd534b699"
+    },
+    {
+      "path": "results/reconciliation.csv",
+      "bytes": 2354,
+      "sha256": "1beecd7055485a81278eacdaeb6cc96c696204875df0a809b5a1b36132fb737b"
+    }
+  ]
+}
